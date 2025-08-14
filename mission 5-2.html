@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>NASA APIデータ取得</title>
+</head>
+<body>
+    <div class="container">
+        <h1 id="title"></h1>
+        <p id="date"></p>
+        <img id="image" alt="NASA APOD">
+        <p id="description"></p>
+    </div>
+
+    <script>
+        const apiKey = "YOUR_API_KEY"; // ここを自分のAPIキーに置き換える
+        const url = `https://api.nasa.gov/planetary/apod?api_key=${apiKey}`;
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("title").textContent = data.title;
+                document.getElementById("date").textContent = data.date;
+                document.getElementById("image").src = data.url;
+                document.getElementById("description").textContent = data.explanation;
+            })
+    </script>
+</body>
+</html>
